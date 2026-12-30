@@ -21,7 +21,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation", "headline": "Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation", "author": [{"@type": "Person", "name": "Minh Le", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}, {"@type": "Person", "name": "Yong Liu", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}, {"@type": "Person", "name": "Yingyan (Celine) Lin", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}], "url": "https://minhchuyentoancbn.github.io/CoSi-Project/", "image": "https://minhchuyentoancbn.github.io/CoSi-Project/assets/cosi-method.png", "abstract": "Continual learning aims to enable models to acquire new capabilities while retaining previously learned ones. Although continual learning has been extensively studied for autoregressive language models, it remains relatively underexplored for masked diffusion language models. Unlike autoregressive decoding, masked diffusion decoding involves both token prediction and position selection, yet the widely used masked denoising objective does not explicitly supervise the latter. We show theoretically that standard experience replay based on this objective cannot guarantee preservation of decoding behavior, as changes in position selection alone can lead to different responses. This result motivates us to investigate whether preserving position selection can complement existing approaches to mitigating forgetting. Our empirical analysis reveals that a substantial fraction of the performance lost during continual learning can be recovered by restoring historical selection while keeping the current predictor fixed. Building on these findings, we propose CoSi, a continual learning framework that preserves beneficial historical selection behavior through explicit confidence supervision along corrective decoding trajectories. Extensive experiments demonstrate that CoSi improves continual learning performance, highlighting the benefits of preserving position selection alongside token prediction. Our code is available at https://github.com/Minhchuyentoancbn/CoSi.", "isAccessibleForFree": true, "inLanguage": "en"}</script>
 <meta name="theme-color" content="#f8f8fc">
 <link rel="icon" type="image/svg+xml" href="assets/cosi-icon.svg">
-<link rel="stylesheet" href="assets/cosi.css">
+<link rel="preload" href="assets/space-grotesk-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="project.css">
 </head>
 <body>
 <a class="skip" href="#overview">Skip to content</a>
@@ -39,65 +40,65 @@
 <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></symbol>
 <symbol id="wheel" viewBox="-27 -27 54 54">
 <circle r="23" fill="#fff" stroke="#302d52" stroke-width="4"/><circle r="20.6" fill="#fafaff" stroke="#c8c4fc" stroke-width="1.6"/>
-<g stroke="#d0d0e6" stroke-width="1.2"><path d="M-20 0H20M0 -20V20M-14 -14L14 14M14 -14L-14 14"/><path transform="rotate(22.5)" d="M-20 0H20M0 -20V20M-14 -14L14 14M14 -14L-14 14"/></g><circle r="3.7" fill="#413f5b"/></symbol>
+<g stroke="#c2bdd7" stroke-width="1.2"><path d="M-20 0H20M0 -20V20M-14 -14L14 14M14 -14L-14 14"/><path transform="rotate(22.5)" d="M-20 0H20M0 -20V20M-14 -14L14 14M14 -14L-14 14"/></g><circle r="3.7" fill="#413f5b"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
 </defs>
 </svg>
 <header class="top">
 <div class="topbar">
  <div class="identity"><a class="brand" href="#overview" aria-label="CoSi home"><svg aria-hidden="true"><use href="#logo"/></svg>CoSi</a><span class="divider"></span><img class="gt" src="assets/georgia-tech.png" alt="Georgia Tech" width="750" height="266"></div>
- <nav id="sections" aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#finding">Finding</a><a href="#method">Method</a><a href="#results">Results</a></nav>
- <div class="actions"><a class="btn" data-paper href="#paper"><svg class="i"><use href="#file"/></svg>Abstract</a><a class="btn dark" href="https://github.com/Minhchuyentoancbn/CoSi" aria-label="Code on GitHub"><svg class="i"><use href="#brackets"/></svg>Code</a><button class="btn" id="menu" aria-label="Open navigation" aria-controls="sections" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button></div>
+ <nav id="sections" aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#finding">Findings</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
+ <div class="actions"><a class="btn" data-paper href="#paper"><svg class="i"><use href="#file"/></svg>Abstract</a><a class="btn dark" href="https://github.com/Minhchuyentoancbn/CoSi" aria-label="Code on GitHub"><svg class="i"><use href="#brackets"/></svg>Code <svg class="i" aria-hidden="true"><use href="#external"/></svg></a><button class="btn" id="menu" aria-label="Open navigation" aria-controls="sections" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button></div>
 </div>
 </header>
+<div id="reading" aria-hidden="true"></div>
 <main>
-<section id="overview">
+<section id="overview" aria-labelledby="hero-title">
  <div class="intro">
-  <div class="field" aria-hidden="true"><svg class="left" viewBox="0 0 520 256"></svg><svg class="right" viewBox="0 0 520 256"></svg></div>
+  <canvas id="current" aria-hidden="true"></canvas>
   <div class="wrap">
-   <h1><span class="wordmark">Co<span>Si</span></span><span class="headline">Don’t Forget Where to Unmask</span></h1>
+   <h1 id="hero-title"><span class="wordmark">Co<span>S<span class="idot">i</span></span></span>
+   <span class="headline">Don’t Forget <em>Where</em> to Unmask</span></h1>
    <p>Continual Learning for Diffusion Language Models via <strong>Corrective Selector Imitation</strong></p>
    <div class="names" id="byline"><span>Minh Le</span><span class="sep" aria-hidden="true">·</span><span>Yong Liu</span><span class="sep" aria-hidden="true">·</span><span>Yingyan (Celine) Lin</span></div>
   </div>
  </div>
  <div class="wrap">
- <article id="demo" class="panel" aria-label="Interactive illustration of unmasking order">
+ <article id="demo" class="panel" aria-label="Animated example of decoding order">
   <div class="demo-top">
-   <div><h2>Same predictor, different answers</h2><p>In this illustration, the selector chooses which masked position (M) to reveal next.</p></div>
-   <div class="controls">
-    <button class="btn" id="toggle"><svg class="i"><use href="#pause"/></svg><span>Pause</span></button>
-    <button class="btn" id="again" aria-label="Replay from the beginning" title="Replay from the beginning"><svg class="i"><use href="#repeat"/></svg></button>
-   </div>
+   <div><h2>Same predictor, different answers.</h2>
+   <p>The predictor proposes tokens. The selector chooses <strong>which mask (M) to reveal next.</strong></p></div>
+   <div class="controls"><button class="btn" id="toggle"><svg class="i" aria-hidden="true"><use href="#pause"/></svg><span>Pause</span></button>
+    <button class="btn square" id="again" aria-label="Replay from the beginning" title="Replay from the beginning"><svg class="i" aria-hidden="true"><use href="#repeat"/></svg></button></div>
   </div>
   <div class="scene">
    <div class="question">
-    <svg class="bike" viewBox="0 0 178 105" role="img" aria-label="Bicycle">
+<svg class="bike" viewBox="0 0 178 105" role="img" aria-label="Bicycle">
      <ellipse cx="88" cy="94" rx="78" ry="4" fill="#eae9fa"/>
      <g stroke-linecap="round" stroke-linejoin="round">
      <path d="M15 40h21M23 31h21M5 49h12" fill="none" stroke="#c4bcff" stroke-width="3"/>
-     <use href="#wheel" x="17" y="40" width="54" height="54"/>
-     <use href="#wheel" x="109" y="40" width="54" height="54"/>
+     <g transform="translate(44 67)"><g class="spokes"><use href="#wheel" x="-27" y="-27" width="54" height="54"/></g></g>
+     <g transform="translate(136 67)"><g class="spokes"><use href="#wheel" x="-27" y="-27" width="54" height="54"/></g></g>
      <path d="M62 20 79 67M136 67l-21-53h9" fill="none" stroke="#302d52" stroke-width="3.6"/>
-     <path d="M55 18Q51 18 53 13H76Q81 14 75 19L63 21Z" fill="#393556"/>
-     <path d="M121 14h7a6 6 0 0 1 0 12" fill="none" stroke="#393556" stroke-width="4"/>
+     <path d="M55 18Q51 18 53 13H76Q81 14 75 19L63 21Z" fill="#302d52"/>
+     <path d="M121 14h7a6 6 0 0 1 0 12" fill="none" stroke="#302d52" stroke-width="4"/>
      <path d="M44 67 66.5 33 121 29 79 67 44 67M67 33l12 34M121 29l15 38" stroke="#6b57df" stroke-width="4.6" fill="none"/>
      <path d="M67.5 31 119 27.5" stroke="#a7a0ff" stroke-width="1.2"/>
-     <path d="M79 60 44 64a3 3 0 0 0 0 6l35 4a7 7 0 0 0 0-14Z" fill="none" stroke="#494169" stroke-width="1.8"/>
-     <circle cx="79" cy="67" r="6" stroke="#312c5c" stroke-width="2" fill="#fafaff"/>
-     <path d="m79 67 8 11m-4 .5h9" stroke="#34314d" stroke-width="3" fill="none"/>
-     <path d="m94 4 1.8 6 6 2-6 2-1.8 6-2-6-6-2 6-2Z" fill="#8b7ff2"/>
-     <path d="M153 23v9m-4.5-4.5h9" stroke="#aaa3f5" stroke-width="2.3"/>
-     </g>
-    </svg>
-    <p>How many wheels do<br> three bicycles have?</p>
+     <path d="M79 60 44 64a3 3 0 0 0 0 6l35 4a7 7 0 0 0 0-14Z" fill="none" stroke="#302d52" stroke-width="1.8"/>
+     <circle cx="79" cy="67" r="6" stroke="#302d52" stroke-width="2" fill="#fafaff"/>
+     <path d="m79 67 8 11m-4 .5h9" stroke="#302d52" stroke-width="3" fill="none"/>
+     </g></svg>
+    <p>How many wheels do<br>three bicycles have?</p>
    </div>
-   <svg class="split" viewBox="0 0 100 240" preserveAspectRatio="none" aria-hidden="true">
-    <path id="up-path" d="M0 120H24Q41 120 41 101V75Q41 57 60 57H98"/>
-    <path id="down-path" d="M0 120H24Q41 120 41 139V165Q41 183 60 183H98"/>
-    <circle cx="41" cy="120" r="4" fill="#958dc2"/>
-    <circle class="moving" r="4" fill="#e27b40"><animateMotion dur="2.7s" repeatCount="indefinite"><mpath href="#up-path"/></animateMotion></circle>
-    <circle class="moving" r="4" fill="#6950e6"><animateMotion dur="2.7s" repeatCount="indefinite"><mpath href="#down-path"/></animateMotion></circle>
-   </svg>
-   <div class="paths">
+   <svg class="split" viewBox="0 0 100 210" preserveAspectRatio="none" aria-hidden="true">
+    <path id="up-path" d="M0 105H22Q42 105 42 85V70Q42 50 62 50H100"/>
+    <path id="down-path" d="M0 105H22Q42 105 42 125V140Q42 160 62 160H100"/>
+    <circle cx="42" cy="105" r="4" fill="#958dc2"/>
+    <circle class="moving" r="4" fill="#e27b40"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#up-path"/></animateMotion></circle>
+    <circle class="moving" r="4" fill="#6950e6"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#down-path"/></animateMotion></circle>
+   </svg><div class="paths">
     <div class="lane native">
      <div class="lane-label"><h3>Native decoding</h3><span>Current selector</span></div>
      <div class="tokens" id="native" role="img" aria-label="Native token sequence"></div>
@@ -115,22 +116,20 @@
    <p id="caption"></p>
   </div>
  </article>
- <p class="explain"><b>Corrective Selector Imitation (CoSi)</b> helps diffusion language models retain earlier skills by learning from past unmasking decisions that improve the final response.</p>
- <div class="highlights" aria-label="LLaDA-8B-Instruct results">
-   <div><b>+3.32</b><span>Multi-domain</span><small>Final average gain over ER</small></div>
-   <div><b>+11.35</b><span>Spider-Stream</span><small>Final average gain over ER</small></div>
-   <div><b>+1.14</b><span>Backward transfer</span><small>CoSi on Multi-domain</small></div>
+
+ <p class="explain"><b>CoSi</b> helps masked diffusion models retain earlier skills. It teaches the model <em>where to unmask</em> by replaying past decisions that improve the answer.</p>
+ <div class="highlights" aria-label="Results on LLaDA-8B-Instruct">
+  <a href="#results" data-show="0,0"><b>+3.32</b><strong>Multi-domain</strong><span>Final average gain over ER</span></a>
+  <a href="#results" data-show="1,0"><b>+11.35</b><strong>Spider-Stream</strong><span>Final average gain over ER</span></a>
+  <a href="#results" data-show="0,2"><b>+1.14</b><strong>Backward transfer</strong><span>CoSi on Multi-domain</span></a>
  </div>
  <p class="note center">Table 2 · LLaDA-8B-Instruct · Scores in points · ER denotes experience replay</p>
  </div>
 </section>
 <section class="chapter wrap" id="finding">
- <div class="eyebrow">The finding</div>
- <h2>What happens when we change <em>only the selector?</em></h2>
- <div class="pair">
-  <p>We fine-tuned LLaDA on math, then code, then summarization. Its math accuracy fell from 79.23% to 66.19%. How much could we recover with the final predictor held fixed?</p>
-  <p>We let the math checkpoint choose which positions to reveal. The final model still proposed every token. Accuracy rose to <b>74.75%</b>, recovering roughly two-thirds of the loss.</p>
- </div>
+ <div class="eyebrow">01 &nbsp; Findings</div>
+ <h2>What if we change <em>only the selector?</em></h2>
+ <p class="lead">After learning math, code and summarization, LLaDA’s math accuracy fell from 79.23% to 66.19%. We kept its final predictor fixed and let the math checkpoint choose which positions to reveal.</p>
  <div class="panel experiment">
   <div class="chart-heading"><h3>Restoring an earlier selector</h3>
    <div class="switch" id="interventions" role="group" aria-label="Evaluation and training stage">
@@ -138,11 +137,11 @@
    </div>
   </div>
   <p class="note" id="unit"></p>
-  <div id="intervention-chart" class="chart"></div>
-  <div class="bottom-line" id="takeaway" aria-live="polite"></div>
+  <div class="recovery"><div id="intervention-chart" class="chart"></div><div class="bottom-line" id="takeaway" aria-live="polite"></div></div>
  </div>
- <div class="panel proof">
-  <div class="chart-heading"><h3>Why can reconstruction loss miss the change?</h3>
+ <details class="proof">
+  <summary>How can the same reconstruction loss lead to different answers?</summary><div class="proof-in">
+  <div class="chart-heading"><h3>Two positions, two reveal orders</h3>
     <div class="switch" id="models" role="group" aria-label="Choose a model in the two-position example"><button aria-pressed="true">Model A</button><button aria-pressed="false">Model B</button></div>
   </div>
   <p>The target is <code>a b</code>. Both models initially propose <code>a</code> at both positions. At the second position, both assign probability 0.10 to the correct token <code>b</code>, but they differ in their confidence in <code>a</code>.</p>
@@ -156,27 +155,49 @@
   <p aria-live="polite" id="proof-caption"></p>
   <p class="note">In this two-position case of Proposition 4.1, the models agree on every greedy prediction at any shared state. Their reconstruction losses are identical, yet different reveal orders lead to different answers.</p>
  </div>
- <p class="closer">The historical selector helped on some examples and hurt on others. On GSM8K after the last task, it fixed about 180 mistakes and turned about 70 correct answers into errors. <b>Which decisions should the model imitate?</b></p>
+</details>
+ <div class="substory">
+  <h3>When does history help?</h3>
+  <p>On 1,319 GSM8K questions, the historical selector fixed about 180 mistakes after the last task. It also turned about 70 correct answers into errors.</p>
+ </div>
+ <article class="panel cases" aria-label="Examples from Appendix A">
+  <div class="case-head"><div class="switch" id="cases" role="group" aria-label="Reasoning example">
+    <button aria-pressed="true">Pizza slices</button><button aria-pressed="false">Watering plants</button><button aria-pressed="false">TV and reading</button><button aria-pressed="false">Annual salary</button>
+   </div><span class="note">Appendix A · Abridged examples</span></div>
+  <div id="case-content" aria-live="polite"></div>
+ </article>
 </section>
-<section class="chapter wrap" id="method">
- <div class="eyebrow">The method</div>
- <h2>Learn from a past decision <em>when it helps.</em></h2>
- <p class="lead">CoSi compares two complete responses to each replay example. The final task score determines whether the historical selector provides a useful lesson.</p>
- <div class="panel method-panel">
-   <button class="figure" aria-label="Enlarge the CoSi method overview" data-zoom><img src="assets/cosi-method.svg" loading="lazy" id="overview-fig" alt="CoSi mines corrective trajectories by comparing native and hybrid responses, then trains the current selector to match cached historical log confidence at eligible positions." width="1461" height="580"></button>
-   <div class="fig-footer"><span>Corrective mining and selector supervision</span><div class="actions"><button class="btn" data-zoom><svg class="i"><use href="#magnify"/></svg>Enlarge</button><a class="btn" target="_blank" rel="noopener" id="fig-pdf" href="assets/cosi-method.pdf" title="Open the method figure as a PDF"><svg class="i"><use href="#file"/></svg>Figure PDF</a></div></div>
+<section id="method" class="chapter night">
+ <div class="wrap">
+  <div class="eyebrow">02 &nbsp; Method</div>
+  <h2>Learn from the past <em>when it helps.</em></h2>
+  <p class="lead">CoSi uses one frozen checkpoint from the immediately preceding task. It compares two responses to the same replay prompt before choosing what to imitate.</p>
+  <article id="walk" aria-label="Interactive method walkthrough">
+   <div class="walk-head"><div class="walk-tabs" role="group" aria-label="Training stage">
+    <button aria-pressed="true"><span>01</span>Decode</button>
+    <button aria-pressed="false"><span>02</span>Verify</button>
+    <button aria-pressed="false"><span>03</span>Cache</button>
+    <button aria-pressed="false"><span>04</span>Match</button>
+   </div>
+   <div class="controls"><button class="btn" id="walk-play"><svg class="i" aria-hidden="true"><use href="#pause"/></svg><span>Pause</span></button>
+    <button class="btn square" id="walk-replay" aria-label="Replay method walkthrough" title="Replay walkthrough"><svg class="i" aria-hidden="true"><use href="#repeat"/></svg></button></div></div>
+   <div id="walk-body">
+    <div class="walk-copy"><p class="mono" id="walk-kicker"></p><h3 id="walk-title"></h3><p id="walk-text"></p></div>
+    <div id="theater"></div>
+   </div>
+   <div class="walk-foot"><span>Figure 3 · Illustrative replay example</span><div class="walk-nav"><button id="walk-prev" aria-label="Previous stage"><svg class="i" aria-hidden="true"><use href="#back"/></svg></button><button id="walk-next">Next stage <svg class="i" aria-hidden="true"><use href="#forward"/></svg></button></div></div>
+  </article>
+  <div class="objective"><div class="formula" aria-label="Total loss equals task loss plus replay loss plus alpha times selector loss">ℒ = ℒ<sub>task</sub> + ℒ<sub>replay</sub> + <span>α ℒ<sub>sel</sub></span></div><p>The historical checkpoint is used only during training. At inference, the model decodes with its own predictor and selector.</p></div>
+  <div class="figure-tools">
+    <button data-zoom><svg class="i" aria-hidden="true"><use href="#magnify"/></svg>Original figure</button>
+    <a target="_blank" rel="noopener" id="fig-pdf" href="assets/cosi-method.pdf"><svg class="i" aria-hidden="true"><use href="#file"/></svg>Figure PDF</a>
+  </div>
  </div>
- <div class="method-list">
-  <div><h3>Compare two paths</h3><p>Both decoders use the current predictor. Native decoding uses the current selector. Hybrid decoding uses the frozen selector from the immediately preceding task for every replay example.</p></div>
-  <div><h3>Keep strict improvements</h3><p>CoSi caches the hybrid trajectory and its historical confidence scores only if the final response scores strictly higher than the native response. All examples remain available for ordinary replay.</p></div>
-  <div><h3>Match log confidence</h3><p>At sampled states, the current model recomputes its proposals. CoSi minimizes the mean squared error between current and cached historical log confidences across eligible positions.</p></div>
- </div>
- <div class="objective"><div class="formula" aria-label="Total loss equals task loss plus replay loss plus alpha times selector loss">ℒ = ℒ<sub>task</sub> + ℒ<sub>replay</sub> + <span>α ℒ<sub>sel</sub></span></div><p>The historical checkpoint is used only during training. At inference, the model decodes with its own predictor and selector.</p></div>
 </section>
 <section class="chapter wrap" id="results">
- <div class="eyebrow">Results</div>
- <h2>How much does <em>CoSi</em> retain?</h2>
- <p class="lead">CoSi achieves the highest final and continual average scores among the continual learning methods evaluated on both benchmarks.</p>
+ <div class="eyebrow">03 &nbsp; Results</div>
+ <h2>How much does <em>CoSi retain?</em></h2>
+ <p class="lead">CoSi has the highest final and continual averages among the evaluated continual learning methods on both benchmarks. On Spider-Stream, LwF has the best backward transfer. <a href="#stages" class="jump-stages">Explore all 11 stages ↓</a></p>
  <div class="panel results-panel">
    <div class="dataset" role="group" aria-label="Benchmark and model" id="datasets">
     <button aria-pressed="true"><b>Multi-domain</b><span>LLaDA-8B-Instruct</span></button>
@@ -195,9 +216,61 @@
    </div>
  </div>
  <p class="note">Tables 2 and 3 report means across three random seeds. Higher scores are better. Multi-domain covers math, code and summarization. Spider-Stream covers 11 text-to-SQL tasks.</p>
+ <article class="panel result-inner" id="stages" aria-labelledby="stages-title">
+  <div class="chart-heading">
+   <div><p class="eyebrow">Spider-Stream &nbsp;·&nbsp; Figure 13</p>
+   <h3 id="stages-title">What happens as the model learns 11 tasks?</h3></div>
+   <button class="btn" id="trace-play"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>Play stages</span></button>
+  </div>
+  <p class="trace-lead">CoSi leads at <strong>9 of the 10 stages</strong> after T0. Its average execution accuracy stays between 77% and 80% from T2 through T9.</p>
+  <div class="trace-body">
+   <div class="trace-visual">
+    <div class="trace-caption"><span>Average EX-DB (%)</span><span>Higher is better ↑</span></div>
+    <div id="trace-plot" role="img" aria-label="Learning curves for all eight methods. Select a stage below to read each method’s average execution accuracy."></div>
+    <div class="trace-axis"><input type="range" id="trace-range" min="0" max="10" step="1" value="10" aria-label="Spider-Stream learning stage"></div>
+   </div>
+   <div class="trace-side">
+    <div class="trace-caption"><b id="trace-stage">T10</b><span id="trace-count">11 tasks learned</span></div>
+    <div id="trace-scores" role="group" aria-label="Select a method to highlight its curve"></div>
+   </div>
+  </div>
+  <div id="trace-insight" aria-live="polite"></div>
+  <p class="note">Each point averages execution accuracy across all tasks learned so far. Select a stage to see scores or a method to highlight its curve.</p>
+ </article>
+</section>
+
+<section class="chapter wrap" id="analysis">
+ <div class="eyebrow">04 &nbsp; Analysis</div>
+ <h2>What makes <em>CoSi work?</em></h2>
+ <p class="lead">Explore how the training objective, task order and number of positions revealed per step affect retention on Multi-domain with LLaDA-8B-Instruct.</p>
+ <div id="ab-tabs" role="group" aria-label="Analysis" class="switch">
+  <button aria-pressed="true">Components</button><button aria-pressed="false">Task order</button><button aria-pressed="false">Decoding cost</button>
+ </div>
+ <div class="panel deeper" id="studies">
+  <article id="components">
+   <div class="chart-heading"><h3>What does each component add?</h3><span class="note">Table 4</span></div>
+   <p>Start with sequential fine-tuning and add one component at a time. The last step restricts imitation to trajectories that improve the final response.</p>
+   <div id="ladder" role="group" aria-label="Training configuration"></div><div id="ab-measures" aria-live="polite"></div>
+  </article>
+  <article id="orders" hidden>
+   <div class="chart-heading"><h3>Does the task sequence matter?</h3><span class="note">Table 10</span></div>
+   <p>CoSi improves final average performance over ER in all three orders. Each pair uses the same replay buffer.</p>
+   <div class="switch" id="order-buttons" role="group" aria-label="Task order"></div>
+   <div id="order-data" aria-live="polite"></div>
+  </article>
+  <article id="schedules" hidden>
+   <div class="chart-heading"><h3>How many positions per step?</h3><span class="note">Figure 10</span></div>
+   <p>Choose a cell to compare CoSi with ER at the same inference schedule. Each cell shows CoSi’s final average performance.</p>
+   <div class="sweep">
+    <div id="heat" role="group" aria-label="Final average by mining and inference reveal count"></div>
+    <div id="schedule-note" aria-live="polite"></div>
+   </div>
+   <p class="note">Revealing four positions instead of one during mining cut training time by 64.0%. With one reveal per inference step, FA fell by 0.52 points.</p>
+  </article>
+ </div>
 </section>
 <section class="chapter wrap" id="paper">
- <div class="eyebrow">Research paper</div>
+ <div class="eyebrow">05 &nbsp; Paper</div>
  <h2 id="paper-title">Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation</h2>
  <div class="names"><span>Minh Le</span><span class="sep" aria-hidden="true">·</span><span>Yong Liu</span><span class="sep" aria-hidden="true">·</span><span>Yingyan (Celine) Lin</span></div>
  <p class="affiliation">Georgia Institute of Technology</p>
@@ -229,6 +302,6 @@ cosi report</code></pre></div>
  <div class="wide"><img id="large-fig" alt="Enlarged diagram of corrective mining and confidence matching"></div>
  <div class="actions" style="margin-top:20px"><a id="save-pdf" href="assets/cosi-method.pdf" class="btn" download="cosi-method-overview.pdf"><svg class="i"><use href="#file"/></svg>Save figure PDF</a></div>
 </dialog>
-<script src="assets/cosi.js"></script>
+<script src="project.js"></script>
 </body>
 </html>
