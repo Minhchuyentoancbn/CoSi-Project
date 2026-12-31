@@ -14,6 +14,26 @@ $$('dialog').forEach(dialog => {
     if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
 });
+// Keep the MP4 off the initial page load. The link also works without JavaScript.
+const watchOverview = $('#watch-overview');
+const videoBox = $('#video-box');
+const overviewPlayer = $('#overview-player');
+watchOverview.addEventListener('click', event => {
+  if (!videoBox.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  videoBox.showModal();
+  if (!overviewPlayer.hasAttribute('src') || overviewPlayer.error) {
+    $('#video-error').hidden = true;
+    overviewPlayer.poster = 'cosi-poster.jpg';
+    overviewPlayer.src = watchOverview.href;
+  }
+  if (overviewPlayer.ended) overviewPlayer.currentTime = 0;
+  // Native controls remain available if the browser requires a second tap.
+  overviewPlayer.play().catch(() => {});
+});
+overviewPlayer.addEventListener('error', () => { $('#video-error').hidden = false; });
+videoBox.addEventListener('close', () => overviewPlayer.pause());
+
 $$('[data-copy]').forEach(button => {
   const label = button.querySelector('span');
   const original = label.textContent;

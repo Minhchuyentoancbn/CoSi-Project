@@ -18,11 +18,11 @@
 <meta property="og:image:alt" content="CoSi overview of corrective mining and selector supervision">
 <meta property="og:url" content="https://minhchuyentoancbn.github.io/CoSi-Project/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation", "headline": "Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation", "author": [{"@type": "Person", "name": "Minh Le", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}, {"@type": "Person", "name": "Yong Liu", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}, {"@type": "Person", "name": "Yingyan (Celine) Lin", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}], "url": "https://minhchuyentoancbn.github.io/CoSi-Project/", "image": "https://minhchuyentoancbn.github.io/CoSi-Project/assets/cosi-method.png", "abstract": "Continual learning aims to enable models to acquire new capabilities while retaining previously learned ones. Although continual learning has been extensively studied for autoregressive language models, it remains relatively underexplored for masked diffusion language models. Unlike autoregressive decoding, masked diffusion decoding involves both token prediction and position selection, yet the widely used masked denoising objective does not explicitly supervise the latter. We show theoretically that standard experience replay based on this objective cannot guarantee preservation of decoding behavior, as changes in position selection alone can lead to different responses. This result motivates us to investigate whether preserving position selection can complement existing approaches to mitigating forgetting. Our empirical analysis reveals that a substantial fraction of the performance lost during continual learning can be recovered by restoring historical selection while keeping the current predictor fixed. Building on these findings, we propose CoSi, a continual learning framework that preserves beneficial historical selection behavior through explicit confidence supervision along corrective decoding trajectories. Extensive experiments demonstrate that CoSi improves continual learning performance, highlighting the benefits of preserving position selection alongside token prediction. Our code is available at https://github.com/Minhchuyentoancbn/CoSi.", "isAccessibleForFree": true, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation", "headline": "Don’t Forget Where to Unmask: Continual Learning for Diffusion Language Models via Corrective Selector Imitation", "author": [{"@type": "Person", "name": "Minh Le", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}, {"@type": "Person", "name": "Yong Liu", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}, {"@type": "Person", "name": "Yingyan (Celine) Lin", "affiliation": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"}}], "url": "https://minhchuyentoancbn.github.io/CoSi-Project/", "image": "https://minhchuyentoancbn.github.io/CoSi-Project/assets/cosi-method.png", "abstract": "Continual learning aims to enable models to acquire new capabilities while retaining previously learned ones. Although continual learning has been extensively studied for autoregressive language models, it remains relatively underexplored for masked diffusion language models. Unlike autoregressive decoding, masked diffusion decoding involves both token prediction and position selection, yet the widely used masked denoising objective does not explicitly supervise the latter. We show theoretically that standard experience replay based on this objective cannot guarantee preservation of decoding behavior, as changes in position selection alone can lead to different responses. This result motivates us to investigate whether preserving position selection can complement existing approaches to mitigating forgetting. Our empirical analysis reveals that a substantial fraction of the performance lost during continual learning can be recovered by restoring historical selection while keeping the current predictor fixed. Building on these findings, we propose CoSi, a continual learning framework that preserves beneficial historical selection behavior through explicit confidence supervision along corrective decoding trajectories. Extensive experiments demonstrate that CoSi improves continual learning performance, highlighting the benefits of preserving position selection alongside token prediction. Our code is available at https://github.com/Minhchuyentoancbn/CoSi.", "sameAs": "https://arxiv.org/abs/2612.47477", "isAccessibleForFree": true, "inLanguage": "en"}</script>
 <meta name="theme-color" content="#f8f8fc">
 <link rel="icon" type="image/svg+xml" href="assets/cosi-icon.svg">
 <link rel="preload" href="assets/space-grotesk-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="project.css?v=overview">
 </head>
 <body>
 <a class="skip" href="#overview">Skip to content</a>
@@ -50,7 +50,7 @@
 <div class="topbar">
  <div class="identity"><a class="brand" href="#overview" aria-label="CoSi home"><svg aria-hidden="true"><use href="#logo"/></svg>CoSi</a><span class="divider"></span><img class="gt" src="assets/georgia-tech.png" alt="Georgia Tech" width="750" height="266"></div>
  <nav id="sections" aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#finding">Findings</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
- <div class="actions"><a class="btn" data-paper href="#paper"><svg class="i"><use href="#file"/></svg>Abstract</a><a class="btn dark" href="https://github.com/Minhchuyentoancbn/CoSi" aria-label="Code on GitHub"><svg class="i"><use href="#brackets"/></svg>Code <svg class="i" aria-hidden="true"><use href="#external"/></svg></a><button class="btn" id="menu" aria-label="Open navigation" aria-controls="sections" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button></div>
+ <div class="actions"><a class="btn" data-paper href="https://arxiv.org/abs/2612.47477" aria-label="Paper on arXiv"><svg class="i"><use href="#file"/></svg>Paper</a><a class="btn dark" href="https://github.com/Minhchuyentoancbn/CoSi" aria-label="Code on GitHub"><svg class="i"><use href="#brackets"/></svg>Code <svg class="i" aria-hidden="true"><use href="#external"/></svg></a><button class="btn" id="menu" aria-label="Open navigation" aria-controls="sections" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button></div>
 </div>
 </header>
 <div id="reading" aria-hidden="true"></div>
@@ -63,6 +63,9 @@
    <span class="headline">Don’t Forget <em>Where</em> to Unmask</span></h1>
    <p>Continual Learning for Diffusion Language Models via <strong>Corrective Selector Imitation</strong></p>
    <div class="names" id="byline"><span>Minh Le</span><span class="sep" aria-hidden="true">·</span><span>Yong Liu</span><span class="sep" aria-hidden="true">·</span><span>Yingyan (Celine) Lin</span></div>
+   <a class="btn watch" id="watch-overview" href="cosi-overview.mp4" aria-haspopup="dialog" aria-controls="video-box">
+    <svg class="i" aria-hidden="true"><use href="#play"/></svg>Watch overview<span aria-hidden="true">·</span><time datetime="PT3M38S">3:38</time>
+   </a>
   </div>
  </div>
  <div class="wrap">
@@ -276,6 +279,7 @@
  <p class="affiliation">Georgia Institute of Technology</p>
  <div class="abstract"><h3>Abstract</h3><p>Continual learning aims to enable models to acquire new capabilities while retaining previously learned ones. Although continual learning has been extensively studied for autoregressive language models, it remains relatively underexplored for masked diffusion language models. Unlike autoregressive decoding, masked diffusion decoding involves both token prediction and position selection, yet the widely used masked denoising objective does not explicitly supervise the latter. We show theoretically that standard experience replay based on this objective cannot guarantee preservation of decoding behavior, as changes in position selection alone can lead to different responses. This result motivates us to investigate whether preserving position selection can complement existing approaches to mitigating forgetting. Our empirical analysis reveals that a substantial fraction of the performance lost during continual learning can be recovered by restoring historical selection while keeping the current predictor fixed. Building on these findings, we propose CoSi, a continual learning framework that preserves beneficial historical selection behavior through explicit confidence supervision along corrective decoding trajectories. Extensive experiments demonstrate that CoSi improves continual learning performance, highlighting the benefits of preserving position selection alongside token prediction. Our code is available at <a href="https://github.com/Minhchuyentoancbn/CoSi">https://github.com/Minhchuyentoancbn/CoSi</a>.</p></div>
  <div class="actions">
+   <a class="btn paper-link" href="https://arxiv.org/abs/2612.47477"><svg class="i" aria-hidden="true"><use href="#file"/></svg>Paper on arXiv</a>
    <button class="btn" id="quick-start"><svg class="i"><use href="#brackets"/></svg>Quick start</button>
    <button class="btn" data-copy="paper-title"><svg class="i"><use href="#copy"/></svg><span>Copy title</span></button>
    <a class="btn dark" href="https://github.com/Minhchuyentoancbn/CoSi" aria-label="Code on GitHub"><svg class="i"><use href="#brackets"/></svg>Code</a>
@@ -283,6 +287,14 @@
 </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#overview"><svg aria-hidden="true"><use href="#logo"/></svg>CoSi</a><a href="#overview">Back to top</a></div></footer>
+<dialog id="video-box" aria-labelledby="video-title">
+ <div class="dialog-title">
+  <h2 id="video-title">CoSi overview</h2>
+  <button class="btn square" type="button" data-dismiss aria-label="Close video" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <video id="overview-player" controls playsinline preload="none" width="1920" height="1080" aria-label="CoSi research overview with English captions"></video>
+ <p id="video-error" role="status" hidden>Playback is unavailable. <a href="cosi-overview.mp4">Open the MP4 directly</a></p>
+</dialog>
 <dialog id="code-box" aria-labelledby="code-title">
  <div class="dialog-title"><h2 id="code-title">Run CoSi</h2><button class="btn square" data-dismiss aria-label="Close code"><svg class="i"><use href="#close"/></svg></button></div>
  <p>Run these commands from the <a href="https://github.com/Minhchuyentoancbn/CoSi">CoSi repository</a> root. The implementation supports CoSi, SeqFT and ER with LLaDA-8B-Instruct on both benchmarks.</p>
@@ -302,6 +314,6 @@ cosi report</code></pre></div>
  <div class="wide"><img id="large-fig" alt="Enlarged diagram of corrective mining and confidence matching"></div>
  <div class="actions" style="margin-top:20px"><a id="save-pdf" href="assets/cosi-method.pdf" class="btn" download="cosi-method-overview.pdf"><svg class="i"><use href="#file"/></svg>Save figure PDF</a></div>
 </dialog>
-<script src="project.js"></script>
+<script src="project.js?v=overview"></script>
 </body>
 </html>

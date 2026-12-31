@@ -357,6 +357,11 @@ nav [aria-current]:after{content:'';position:absolute;inset:auto 35% 10px;height
 .intro strong{font-weight:700;color:var(--accent)}
 .names{font-size:16px;line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;margin-top:21px;font-weight:700;letter-spacing:-.015em}
 .intro .names{justify-content:center}
+.btn.watch{display:inline-flex;margin-top:20px;padding:11px 18px 11px 15px;min-height:44px;background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 4px 12px #4734a41c}
+.btn.watch:hover,.btn.watch:focus-visible{background:#4936ac;color:white}
+.watch .i{width:17px;height:17px;stroke:none}
+.watch time{font:400 13px/1 var(--mono)}
+.watch span{opacity:.75}
 .sep{color:#9490af}
 .panel,.proof{border:1px solid var(--line);background:#fff;border-radius:var(--curve);box-shadow:0 4px 9px #29216303,0 14px 36px -20px #31297918}
 #demo{overflow:hidden;box-shadow:0 1px 4px #29226b06,0 18px 45px -20px #4b3f9522}
@@ -628,6 +633,7 @@ td span{font-size:.88em;color:var(--fine)}
 .abstract p{margin-top:12px;font-size:17px;line-height:1.77}
 .abstract a,dialog p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 #paper .actions{margin-top:35px;flex-wrap:wrap}
+#paper .paper-link{color:var(--accent);border-color:#c3b9f5}
 footer{border-top:1px solid var(--line);padding:32px 0 40px}
 footer a:last-child{font-size:15px}
 footer a:last-child:after{content:' ↑';color:var(--accent)}
@@ -638,6 +644,16 @@ html:has(dialog[open]){overflow:hidden}
 .dialog-title h2{font-size:26px}
 dialog p{font-size:16px}
 dialog .note{margin-top:18px}
+#video-box{width:min(96vw,1152px,calc((94dvh - 64px)*16/9));padding:0;max-height:96dvh;background:#1c1639;color:white;border-radius:14px}
+#video-box::backdrop{background:#0e0b25df}
+#video-box .dialog-title{height:60px;margin:0;padding:0 10px 0 21px}
+#video-title{font-size:21px;letter-spacing:-.025em}
+#video-box .btn{color:white;border-color:transparent;background:transparent}
+#video-box .btn:hover{background:#ffffff21}
+#overview-player{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#211a47}
+#video-error{padding:12px 20px;color:white}
+#video-error a{color:#d3caff}
+@media print{.intro .watch{display:none}}
 #zoom-box{width:min(95vw,1540px)}
 .wide{overflow:auto}
 .wide img{display:block;width:100%;min-width:880px}
